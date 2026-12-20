@@ -1,4 +1,3 @@
-
 package com.mugenzi.app
 
 import android.os.Bundle
@@ -12,9 +11,33 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.Font // NSHYA
+import androidx.compose.ui.text.font.FontFamily // NSHYA
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+// NSHYA: font ya app yose
+val CaveatFont = FontFamily(Font(R.font.caveat_regular))
+
+// NSHYA: Typography ikoresha Caveat mu mitwe yose y'inyandiko
+private val base = Typography()
+val MugenziTypography = Typography(
+    displayLarge = base.displayLarge.copy(fontFamily = CaveatFont),
+    displayMedium = base.displayMedium.copy(fontFamily = CaveatFont),
+    displaySmall = base.displaySmall.copy(fontFamily = CaveatFont),
+    headlineLarge = base.headlineLarge.copy(fontFamily = CaveatFont),
+    headlineMedium = base.headlineMedium.copy(fontFamily = CaveatFont),
+    headlineSmall = base.headlineSmall.copy(fontFamily = CaveatFont),
+    titleLarge = base.titleLarge.copy(fontFamily = CaveatFont),
+    titleMedium = base.titleMedium.copy(fontFamily = CaveatFont),
+    titleSmall = base.titleSmall.copy(fontFamily = CaveatFont),
+    bodyLarge = base.bodyLarge.copy(fontFamily = CaveatFont),
+    bodyMedium = base.bodyMedium.copy(fontFamily = CaveatFont),
+    bodySmall = base.bodySmall.copy(fontFamily = CaveatFont),
+    labelLarge = base.labelLarge.copy(fontFamily = CaveatFont),
+    labelMedium = base.labelMedium.copy(fontFamily = CaveatFont),
+    labelSmall = base.labelSmall.copy(fontFamily = CaveatFont)
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,9 +53,7 @@ class MainActivity : ComponentActivity() {
 fun MugenziApp() {
     var message by remember { mutableStateOf("") }
 
-    val handwritten = FontFamily.Cursive
-
-    MaterialTheme {
+    MaterialTheme(typography = MugenziTypography) { // NSHYA: typography
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -42,15 +63,13 @@ fun MugenziApp() {
             Text(
                 text = "MUGENZI",
                 color = Color.White,
-                fontSize = 32.sp,
-                fontFamily = handwritten
+                fontSize = 28.sp
             )
 
             Text(
                 text = "Umufasha wawe w'ubwenge",
                 color = Color.LightGray,
-                fontSize = 18.sp,
-                fontFamily = handwritten
+                fontSize = 14.sp
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -64,8 +83,7 @@ fun MugenziApp() {
                 Text(
                     text = "Muraho! Ndi MUGENZI.\nTugiye gutangura urugendo rwacu.",
                     color = Color.White,
-                    fontSize = 23.sp,
-                    fontFamily = handwritten
+                    fontSize = 18.sp
                 )
             }
 
@@ -76,16 +94,7 @@ fun MugenziApp() {
                     value = message,
                     onValueChange = { message = it },
                     modifier = Modifier.weight(1f),
-                    textStyle = LocalTextStyle.current.copy(
-                        fontFamily = handwritten,
-                        fontSize = 20.sp
-                    ),
-                    placeholder = {
-                        Text(
-                            text = "Andika ubutumwa...",
-                            fontFamily = handwritten
-                        )
-                    },
+                    placeholder = { Text("Andika ubutumwa...") },
                     shape = RoundedCornerShape(20.dp),
                     singleLine = true
                 )
@@ -96,11 +105,7 @@ fun MugenziApp() {
                     onClick = { message = "" },
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text(
-                        text = "➤",
-                        fontFamily = handwritten,
-                        fontSize = 20.sp
-                    )
+                    Text("➤")
                 }
             }
         }
