@@ -1,0 +1,20 @@
+
+package com.mugenzi.app.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface ChatDao {
+
+    @Query("SELECT * FROM chat_messages ORDER BY createdAt ASC")
+    fun observeAllMessages(): Flow<List<ChatMessage>>
+
+    @Insert
+    suspend fun insertMessage(message: ChatMessage)
+
+    @Query("DELETE FROM chat_messages")
+    suspend fun deleteAllMessages()
+}
