@@ -6,13 +6,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -30,6 +30,8 @@ class MainActivity : ComponentActivity() {
 fun MugenziApp() {
     var message by remember { mutableStateOf("") }
 
+    val handwritten = FontFamily.Cursive
+
     MaterialTheme {
         Column(
             modifier = Modifier
@@ -40,13 +42,15 @@ fun MugenziApp() {
             Text(
                 text = "MUGENZI",
                 color = Color.White,
-                fontSize = 28.sp
+                fontSize = 32.sp,
+                fontFamily = handwritten
             )
 
             Text(
                 text = "Umufasha wawe w'ubwenge",
                 color = Color.LightGray,
-                fontSize = 14.sp
+                fontSize = 18.sp,
+                fontFamily = handwritten
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -60,7 +64,8 @@ fun MugenziApp() {
                 Text(
                     text = "Muraho! Ndi MUGENZI.\nTugiye gutangura urugendo rwacu.",
                     color = Color.White,
-                    fontSize = 18.sp
+                    fontSize = 23.sp,
+                    fontFamily = handwritten
                 )
             }
 
@@ -71,7 +76,16 @@ fun MugenziApp() {
                     value = message,
                     onValueChange = { message = it },
                     modifier = Modifier.weight(1f),
-                    placeholder = { Text("Andika ubutumwa...") },
+                    textStyle = LocalTextStyle.current.copy(
+                        fontFamily = handwritten,
+                        fontSize = 20.sp
+                    ),
+                    placeholder = {
+                        Text(
+                            text = "Andika ubutumwa...",
+                            fontFamily = handwritten
+                        )
+                    },
                     shape = RoundedCornerShape(20.dp),
                     singleLine = true
                 )
@@ -82,7 +96,11 @@ fun MugenziApp() {
                     onClick = { message = "" },
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text("➤")
+                    Text(
+                        text = "➤",
+                        fontFamily = handwritten,
+                        fontSize = 20.sp
+                    )
                 }
             }
         }
